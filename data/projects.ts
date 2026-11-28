@@ -865,6 +865,77 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "axonn",
+    number: "09",
+    name: "AXONN Collision",
+    category: "SaaS B2B · Carrosserie · IA · Fondateur",
+    title: "Chaque pièce achetée doit être payée",
+    problem:
+      "Dans une carrosserie qui travaille avec les assurances, le PV de l’expert est souvent fait avant le démontage. Les pièces commandées ensuite ne sont couvertes par aucun PV et restent à la charge du garage.",
+    result:
+      "AXONN met les bons de livraison à côté du PV de l’expert et montre les pièces qu’aucun PV ne couvre, tant que le dossier est encore ouvert. Le garage choisit ce qui part.",
+    role: "Fondateur : produit, développement et mise sur le marché",
+    stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "Supabase", "PostgreSQL", "MCP", "Railway", "Netlify"],
+    status: "Production",
+    statusDetail: "En ligne",
+    link: { label: "Voir axonnlabs.com/collision", href: "https://axonnlabs.com/collision" },
+    cover: {
+      src: "/images/projects/axonnlabs/home.png",
+      width: 1440,
+      height: 714,
+      alt: "Page AXONN Collision : « Chaque pièce achetée doit être payée »",
+    },
+    caseStudy: {
+      period: "2026",
+      role: "Fondateur",
+      problem: {
+        kind: "text",
+        paragraphs: [
+          "Le PV de l’expert est fait avant le démontage. Quand le démontage révèle d’autres pièces à remplacer, le garage les commande, mais si aucun PV complémentaire n’est demandé, ces pièces ne sont jamais payées.",
+          "Chez un garage agréé, la facture est souvent alignée sur le PV : l’écart ne se voit pas sur la facture, seulement dans les bons de livraison.",
+        ],
+      },
+      users: {
+        kind: "text",
+        paragraphs: ["Les carrosseries et garages mixtes qui travaillent avec les assurances, agréés ou non."],
+      },
+      constraints: {
+        kind: "list",
+        items: [
+          "Fonctionner à côté du logiciel de gestion déjà en place, sans le remplacer.",
+          "Chaque ligne signalée renvoie à son document : le bon de livraison daté, le PV, l’absence de PV complémentaire.",
+          "L’IA lit les documents, mais les montants sont calculés par le logiciel. Rien ne part sans la validation du garage.",
+        ],
+      },
+      approach: todo(""),
+      architecture: {
+        kind: "list",
+        intro: "Stack technique :",
+        items: [
+          "Application : React (Vite) et Tailwind CSS.",
+          "Backend : Node.js avec Express, déployé sur Railway (Docker).",
+          "Données et stockage des documents : Supabase (PostgreSQL).",
+          "Connexion aux assistants ChatGPT et Claude via MCP, avec les droits du garage.",
+          "Site et démonstration hors ligne : Netlify.",
+        ],
+      },
+      personal: todo(""),
+      results: todo(""),
+      failures: todo(""),
+      changes: todo(""),
+      learnings: todo(""),
+      images: [
+        {
+          src: "/images/projects/axonnlabs/home.png",
+          width: 1440,
+          height: 714,
+          alt: "Page AXONN Collision",
+          caption: "Page AXONN Collision, avec la démonstration de l’application (garage fictif Valmont)",
+        },
+      ],
+    },
+  },
 ];
 
 export type Lab = {

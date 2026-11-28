@@ -60,6 +60,9 @@ export function Projects() {
       <Band tone="dark">
         <SiteFeature slug="terolia" reverse />
       </Band>
+      <Band tone="paper">
+        <SiteFeature slug="axonn" />
+      </Band>
     </section>
   );
 }

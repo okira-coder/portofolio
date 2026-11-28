@@ -44,3 +44,6 @@ next-env.d.ts
 /*.png
 /*.jpg
 /*.pdf
+
+# Journaux et captures des outils de navigateur : jamais dans le site
+.playwright-mcp/

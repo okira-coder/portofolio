@@ -146,20 +146,24 @@ async function CaseStudy({ params }: { params: PageProps<"/projects/[slug]">["pa
           )
         )}
 
-        <Block id="realise" title="Ce que j’ai personnellement réalisé">
-          <CaseSectionView section={cs.personal} />
-        </Block>
+        {done(cs.personal) && (
+          <Block id="realise" title="Ce que j’ai personnellement réalisé">
+            <CaseSectionView section={cs.personal} />
+          </Block>
+        )}
 
+        {(done(cs.results) || otherImages.length > 0) && (
         <Block id="resultats" title="Résultats">
-          <CaseSectionView section={cs.results} />
+          {done(cs.results) && <CaseSectionView section={cs.results} />}
           {otherImages.length > 0 && (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className={`${done(cs.results) ? "mt-8" : ""} grid gap-6 sm:grid-cols-2`}>
               {otherImages.map((img) => (
                 <ProjectImage key={img.src} slot={img} />
               ))}
             </div>
           )}
         </Block>
+        )}
 
         {/* Le passage le plus important : ce qui n’a pas marché, et la réponse. */}
         {(done(cs.failures) || done(cs.changes) || cs.aside) && (
